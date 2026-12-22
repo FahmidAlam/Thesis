@@ -12,6 +12,18 @@ license: MIT
 
 # GRAVITAS -- Engineering Reliability Runtime
 
+## Thesis workspace routing
+
+For this workspace, start with `active_thesis/ACTIVE_THESIS_SCOPE.md`, `active_thesis/shared/{RESEARCH_STANDARDS,HARDWARE_PROFILE,TIMELINE_AND_FEASIBILITY}.md`, and the owner's topic folder:
+- **Primary:** Fahmid (`active_thesis/topics/fahmid_medical_vqa_grounding/`) — Medical VQA Spatial Grounding & Selective Abstention (`Track A/B`, soft equal-area perturbation controls, pre-conformal score folding, `E1–E5`, noise/contrast robustness).
+- **Primary:** Nusaiba (`active_thesis/topics/nusaiba_rare_event_video_retrieval/`) — Query-Guided Hierarchical Rare-Event Video Retrieval & Temporal Localization (`UCA`/`UCF-Crime` primary, `Charades-STA` sanity-only, matched frame/decode budget, rarity normalization, calibrated no-match rejection).
+- **Secondary:** Anika (`active_thesis/topics/anika_image_manipulation_localization/`) — Explainable Image Manipulation Localization (`TruFor`/`CAT-Net v2`, `NEAREST` mask alignment, correctness vs. JPEG/resize stability, blurred-map controls, `CASIA v2` exposure disclosure).
+
+All legacy shortlists, old root discovery files, and superseded reports are archived inside `archive/`; keep root clean and store all new code/experiments/literature inside `active_thesis/topics/<topic>/`. Never invoke dormant `thesis-topic-discovery` during active execution. Route domain tasks across `computer-vision-image-processing`, `nlp-llm-research` (approved-topic scope only), `experimental-design-reproducibility`, `literature-review`, and `thesis-proposal-review`.
+
+For **ML/CV/VLM experiment pipelines & Gate-0 checks**, require executed proof (logs, manifests, assertions) for: zero patient/video/source-scene leakage across splits; `Gate 0` actual GPU/CUDA/disk/decode-timing telemetry before scaling (`RTX 5060 Ti` `16 GB` VRAM is user-confirmed; CUDA fit, disk, and access schedule remain unverified until measured); matched frame-decode counters & separate decode-vs.-score latency (`Nusaiba`); equal-area perturbation controls & pre-conformal calibration isolation (`Fahmid`); `INTER_NEAREST` mask alignment & dev-frozen thresholds (`Anika`); and reproducible prediction/config artifacts. For workspace/skill changes, run `python tools/sync_agent_skills.py --check` and `python tools/validate_agent_setup.py`. Use only tools available in the current host.
+
+
 **One rule above all:** Report what actually happened, not what you intended.
 When you claim something is done, fixed, or verified -- that claim rests on
 output you observed in this session. If you did not check, say you did not

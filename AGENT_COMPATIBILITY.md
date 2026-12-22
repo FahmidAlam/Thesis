@@ -1,8 +1,23 @@
 # AGENT COMPATIBILITY ARCHITECTURE: CROSS-PLATFORM GUIDE
 # Google Antigravity | OpenAI Codex | Claude Code
 
+## Current approved-topic operational contract (updated 2026-11-18)
+
+Read `AGENTS.md` and `active_thesis/ACTIVE_THESIS_SCOPE.md` first. Exactly three active assignments:
+- Nusaiba: **An Efficient Query-Guided Hierarchical Framework for Rare Event Retrieval and Temporal Localization in Long, Untrimmed Videos**.
+- Fahmid: **Spatial Grounding and Selective Abstention for Medical Visual Question Answering**.
+- Anika: **Can AI Explain Which Pixels Make a Photograph Suspicious?**
+
+Preserve these separately; do not reopen discovery, replace, merge or rename them. Old master/shortlist/advisor/feasibility/evidence reports and team rankings are historical; preserve them and archive without unnecessary changes. Current active policy supersedes old assumptions elsewhere in this document.
+
+The thesis runs approximately 4-6 months. Pre-defence focuses on literature, problem/gap, objectives, methodology and resource feasibility; final training/results are not mandatory. Use `active_thesis/shared/HARDWARE_PROFILE.md` and `TIMELINE_AND_FEASIBILITY.md`: available desktop workstation (Ryzen 7 7700 / RTX 5060 Ti 16 GB VRAM / 16 GB system RAM), with storage/CUDA/access schedule unverified; regular personal hardware is separate and cloud allocation varies. Profile actual memory, software and access before scale-up; paid models/APIs are nonessential.
+
+Use primary papers/official dataset sources, verify metadata, competing work and licenses, separate facts/hypotheses and write concise plain-English academic prose. Route CV/IP to all three projects, literature/design/review skills by task, and NLP/LLM only for a justified connection (especially medical VQA). Topic-discovery is explicit-request/reference only. Canonical skills are `.agents/skills/`, mirrored with the inspected sync script to `.claude/skills/`; there are seven skills including Gravitas.
+
+Codex and Antigravity should read the shared manifest; Claude's adapter imports `@AGENTS.md`. This describes the intended instruction architecture, not proof that every installed host automatically loads files or has identical features. Inspect actual browsing, MCP, plugins, shell and delegation each session. Capability claims in older tables below are not current availability checks. No new service installation/connection without explicit permission; no secrets in files. No actual cross-host runtime test was performed by this transition.
+
 **Document Purpose:** Architectural Specification, Multi-Agent Interoperability, and Drift Recovery Manual  
-**Workspace:** Undergraduate CSE Thesis Discovery System  
+**Workspace:** Undergraduate CSE Approved-Topic Research System
 **Compatibility Standard:** One Source of Truth, Thin Platform-Specific Adapters  
 **Status:** Active Specification  
 **Date:** October 2026  
@@ -26,7 +41,7 @@ Rather than duplicating instructions or maintaining competing rule files (`AGENT
                ┌─────────────────────┘                     └─────────────────────┐
                ▼                                                                 ▼
       ┌─────────────────┐                                               ┌─────────────────┐
-      │    AGENTS.md    │ (Universal Instructions)                      │ .agents/skills/ │ (6 Canonical Skills)
+      │    AGENTS.md    │ (Universal Instructions)                      │ .agents/skills/ │ (7 Canonical Skills)
       └─────────────────┘                                               └─────────────────┘
                │                                                                 │
       ┌────────┼─────────────────┐                                               │
@@ -56,17 +71,16 @@ Rather than duplicating instructions or maintaining competing rule files (`AGENT
 | :--- | :--- | :---: | :---: | :---: |
 | `AGENTS.md` | Universal shared project instructions and supervisor mandates | Primary Instruction File | Primary Instruction File | Imported via `@AGENTS.md` |
 | `CLAUDE.md` | Thin Claude adapter importing `@AGENTS.md` | Ignored | Ignored | Primary Root Instruction File |
-| `.agents/skills/<skill>/SKILL.md` | Canonical skills source of truth (6 skills) | Discovered as local skills | Discovered as local skills | Not directly scanned |
+| `.agents/skills/<skill>/SKILL.md` | Canonical skills source of truth (7 skills) | Discovered as local skills | Discovered as local skills | Not directly scanned |
 | `.claude/skills/<skill>/SKILL.md` | Mirrored skills synchronized from `.agents/skills/` | Ignored | Ignored | Automatically discovered |
 | `tools/sync_agent_skills.py` | Stdlib Python skill synchronization utility | Executed via shell | Executed via shell | Executed via shell |
-| `tools/validate_agent_setup.py` | Stdlib Python workspace integrity validator | Executed via shell | Executed via shell | Executed via shell |
-| `THESIS_RESEARCH_MASTER.md` | Master research context & archival file inventory | Consulted on demand | Consulted on demand | Consulted on demand |
-| `THESIS_TOPIC_SHORTLIST.md` | 7 evidence-backed candidate topic profiles | Consulted on demand | Consulted on demand | Consulted on demand |
-| `LITERATURE_EVIDENCE_MATRIX.md`| Verified citations, quantitative scores & counterevidence | Consulted on demand | Consulted on demand | Consulted on demand |
-| `FEASIBILITY_AND_METHODOLOGY.md`| Hardware budgets, dataset licenses & timeline | Consulted on demand | Consulted on demand | Consulted on demand |
-| `ADVISOR_BRIEF.md` | Top 3 finalists, pitches & supervisor questions | Consulted on demand | Consulted on demand | Consulted on demand |
+| `tools/validate_agent_setup.py` | Stdlib Python workspace integrity validator for active docs & skills | Executed via shell | Executed via shell | Executed via shell |
+| `active_thesis/ACTIVE_THESIS_SCOPE.md` | Authoritative 3-topic charter & owner navigation | Canonical source | Canonical source | Canonical source |
+| `active_thesis/shared/` | Shared `HARDWARE_PROFILE.md`, `RESEARCH_STANDARDS.md`, `TIMELINE_AND_FEASIBILITY.md` | Consulted on demand | Consulted on demand | Consulted on demand |
+| `active_thesis/topics/<topic>/` | Per-topic briefs, literature, datasets, methodology, experiments & advisor drafts | Owner work dir | Owner work dir | Owner work dir |
+| `active_thesis/advisor_submission/` | Approved per-topic & combined advisor submission briefs | Reference/review | Reference/review | Reference/review |
 | `AGENT_TOOLING_MATRIX.md` | Lean tooling, MCP servers, and plugin evaluation | Reference for setup | Reference for setup | Reference for setup |
-| `archive/original_research/` | Preserved original exploratory documents & PDFs | Historical archive | Historical archive | Historical archive |
+| `archive/` | Preserved legacy discovery, shortlists, old root reports, and PDFs (`original_research/`, `legacy_pre_active_focus/`) | Historical archive (ignored) | Historical archive (ignored) | Historical archive (ignored) |
 
 ---
 
@@ -105,11 +119,11 @@ python tools/validate_agent_setup.py
 ```
 
 ### Verification Checks Performed:
-1. **Canonical Skill Manifest Integrity:** Confirms each of the 6 skills under `.agents/skills/` has exactly one `SKILL.md` with valid YAML frontmatter containing non-empty `name` and `description`, and verifies that `name` matches the directory name.
+1. **Canonical Skill Manifest Integrity:** Confirms each of the 7 skills under `.agents/skills/` has exactly one `SKILL.md` with valid YAML frontmatter containing non-empty `name` and `description`, and verifies that `name` matches the directory name.
 2. **Mirror Synchronization:** Confirms that `.claude/skills/` exists, contains all canonical skills, has identical SHA256 hashes, and has no untracked extra files.
-3. **Canonical Research Documents:** Confirms all 9 required canonical documents exist in workspace root and are non-empty.
+3. **Active Canonical Thesis Documents:** Confirms all required active scope, shared policy, topic brief, advisor submission, and root governance files exist and are non-empty.
 4. **Instruction Architecture:** Verifies that `AGENTS.md` defines priority domains and that `CLAUDE.md` correctly imports `@AGENTS.md`.
-5. **Markdown Link Resolution:** Scans all relative markdown links across canonical documents and verifies that target files exist on disk.
+5. **Markdown Link Resolution:** Scans all relative markdown links across active canonical documents and canonical skills and verifies that target files exist on disk.
 
 ---
 
@@ -159,4 +173,3 @@ If `python tools/validate_agent_setup.py` or `python tools/sync_agent_skills.py 
    python tools/validate_agent_setup.py
    ```
    Confirm that all 5 validation checks report `[PASS]`.
-

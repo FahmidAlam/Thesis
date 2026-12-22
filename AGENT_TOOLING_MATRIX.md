@@ -1,5 +1,20 @@
 # AGENT TOOLING MATRIX: RESEARCH-FOCUSED TOOLCHAIN & MCP EVALUATION
 
+## Current approved-topic operational contract (updated 2026-11-18)
+
+Read `AGENTS.md` and `active_thesis/ACTIVE_THESIS_SCOPE.md` first. Exactly three active assignments:
+- Nusaiba: **An Efficient Query-Guided Hierarchical Framework for Rare Event Retrieval and Temporal Localization in Long, Untrimmed Videos**.
+- Fahmid: **Spatial Grounding and Selective Abstention for Medical Visual Question Answering**.
+- Anika: **Can AI Explain Which Pixels Make a Photograph Suspicious?**
+
+Preserve these separately; do not reopen discovery, replace, merge or rename them. Old master/shortlist/advisor/feasibility/evidence reports and team rankings are historical; preserve them and archive without unnecessary changes. Current active policy supersedes old assumptions elsewhere in this document.
+
+The thesis runs approximately 4-6 months. Pre-defence focuses on literature, problem/gap, objectives, methodology and resource feasibility; final training/results are not mandatory. Use `active_thesis/shared/HARDWARE_PROFILE.md` and `TIMELINE_AND_FEASIBILITY.md`: available desktop workstation (Ryzen 7 7700 / RTX 5060 Ti 16 GB VRAM / 16 GB system RAM), with storage/CUDA/access schedule unverified; regular personal hardware is separate and cloud allocation varies. Profile actual memory, software and access before scale-up; paid models/APIs are nonessential.
+
+Use primary papers/official dataset sources, verify metadata, competing work and licenses, separate facts/hypotheses and write concise plain-English academic prose. Route CV/IP to all three projects, literature/design/review skills by task, and NLP/LLM only for a justified connection (especially medical VQA). Topic-discovery is explicit-request/reference only. Canonical skills are `.agents/skills/`, mirrored with the inspected sync script to `.claude/skills/`; there are seven skills including Gravitas.
+
+Codex and Antigravity should read the shared manifest; Claude's adapter imports `@AGENTS.md`. This describes the intended instruction architecture, not proof that every installed host automatically loads files or has identical features. Inspect actual browsing, MCP, plugins, shell and delegation each session. Capability claims in older tables below are not current availability checks. No new service installation/connection without explicit permission; no secrets in files. No actual cross-host runtime test was performed by this transition.
+
 **Academic Focus:** Computer Vision (CV), Image Processing (IP), Natural Language Processing (NLP), Large Language Models (LLM)  
 **Target Environments:** Google Antigravity, OpenAI Codex, Claude Code  
 **Policy:** Zero automatic installations; zero hardcoded secrets; verify before relying; prioritize primary academic sources  
@@ -33,12 +48,13 @@ LAYER 1: BUILT-IN CORE TOOLS (Natively Available in Agents)
                                     ▼
 ========================================================================================================
 LAYER 2: PORTABLE SKILL-BASED WORKFLOWS (Zero External Setup Required)
-  ├── literature-review                  ──> Query logging, venue grading, counterevidence tracking
-  ├── thesis-topic-discovery             ──> Supervisor filtering, toy-project auditing, scoring
-  ├── computer-vision-image-processing   ──> CV/IP split design, metric decoupling, compression test
-  ├── nlp-llm-research                   ──> Mechanistic interpretability, calibration, fertility
-  ├── experimental-design-reproducibility──> Seed sweeps, ablations, Wilcoxon significance tests
-  └── thesis-proposal-review             ──> Consistency audits, overclaim detection, mock defense
+  ├── computer-vision-image-processing   ──> Med-VQA Track A/B controls, video frame budgets, forensics maps
+  ├── nlp-llm-research                   ──> VLM calibration, conformal risk folding, query normalization
+  ├── experimental-design-reproducibility──> Gate-0 VRAM/decode probes, group splits, cluster bootstraps
+  ├── literature-review                  ──> 2021-2026 watchlists, preemption checks, Q1/Q2 venue targeting
+  ├── thesis-proposal-review             ──> Rejection-risk audits, pre-defence & committee Q&A readiness
+  ├── gravitas                           ──> Scoped code/pipeline verification (`VERDICT: PASS/FAIL`)
+  └── thesis-topic-discovery             ──> Dormant legacy discovery reference (`allow_implicit_invocation: false`)
 ========================================================================================================
                                     │
                                     ▼
@@ -69,7 +85,7 @@ LAYER 4: CANDIDATE PLUGINS & EXTENSIONS (IDE / CLI Specific)
 | **Local File Reader & Editor** | High-precision read/write of Markdown, Python scripts, YAML, and configuration files. | All phases; maintaining canonical matrices and scripts. | **Verified Active** (Antigravity, Codex, Claude) | Requires standard workspace directory read/write access. |
 | **PDF Text & OCR Extraction** | Direct programmatic extraction of text, tables, and figures from academic PDFs. | Reading downloaded papers, checking equations and tables. | **Verified Active** (Antigravity native; Claude via pdftotext/pypdf) | Runs locally on disk; preserves document privacy. |
 | **Shell / Subprocess Execution** | Headless execution of Python verification scripts, unit tests, and git commands. | Running `sync_agent_skills.py`, `validate_agent_setup.py`. | **Verified Active** (PowerShell on Windows, Bash on Linux) | User-controlled command approval guardrails apply. |
-| **Standard Python Runtime** | Native execution of standard-library scripts and scientific packages (PyTorch, SciPy). | Calculating statistics (Wilcoxon tests, CKA, ECE, POPE F1). | **Verified Active** (Python 3.10+ installed) | Standard Python virtual environment recommended. |
+| **Standard Python Runtime** | Native execution of standard-library scripts and scientific packages (PyTorch, SciPy, OpenCV). | Calculating selective risk/AURC, `tIoU`/AUROC, mask IoU/Dice, and cluster bootstraps. | **Verified Active** (Python 3.10+ installed) | Standard Python virtual environment recommended. |
 
 ---
 
@@ -79,12 +95,13 @@ These workflows execute entirely through prompt-guided agent procedures without 
 
 | Skill Identifier | Functional Contribution | Why No External Tool Is Required |
 | :--- | :--- | :--- |
-| **`thesis-topic-discovery`** | Filters topics against supervisor constraints, scores across 5 criteria, and detects toy wrappers. | Built on explicit procedural heuristics and established academic scoring rubrics. |
-| **`literature-review`** | Enforces systematic search strings, tracks query logs, grades venues, and documents counterevidence. | Operates over downloaded papers, web retrieval results, and manual bibliographic entries. |
-| **`computer-vision-image-processing`** | Audits dataset leakage, designs loss functions, decouples PSNR from detection mAP. | Guides Python/PyTorch script authoring and albumentations configuration. |
-| **`nlp-llm-research`** | Guides activation patching, conformal risk calibration, and subword fertility analysis. | Formulates reproducible Hugging Face / TransformerLens experimental code. |
-| **`experimental-design-reproducibility`**| Formulates $H_0/H_1$ hypotheses, 5-seed matrices, Wilcoxon tests, and artifact persistence. | Implemented via standard scientific statistical routines in `scipy.stats`. |
-| **`thesis-proposal-review`** | Cross-examines proposal sections, verifies RQ-methodology consistency, simulates defense. | Executes structured adversarial auditing of thesis text against canonical matrices. |
+| **`computer-vision-image-processing`** | Guides Track A/B medical grounding & perturbation, matched-budget hierarchical video retrieval, and mask-aligned forensics. | Built on deterministic OpenCV/PyTorch preprocessing, split, and metric protocols. |
+| **`nlp-llm-research`** | Guides question-only shortcut tests, conformal risk control folding, VLM LoRA memory sizing, and natural-language video query debiasing. | Formulates reproducible Hugging Face / PyTorch calibration and abstention scripts. |
+| **`experimental-design-reproducibility`** | Enforces Gate-0 hardware profiling, patient/video/scene group splits, matched compute/coverage comparisons, and cluster bootstraps. | Implemented cleanly via standard scientific Python (`numpy`, `scipy`, `torch`). |
+| **`literature-review`** | Tracks topic-specific 2021–2026 watchlists (`LoBA`, `CARE-MVLM`, `CONE`, `AKS`, `Holmes-VAU`, `TruFor`, `IMDL-BenCo`), licenses, and Q1/Q2 fit. | Operates over primary papers, web checks, and structured topic evidence matrices. |
+| **`thesis-proposal-review`** | Audits active proposals, chapters, and manuscripts against exact rejection traps, pre-defence milestones, and defence committee Q&A. | Executes structured adversarial checks against active briefs and shared standards. |
+| **`gravitas`** | Enforces scoped engineering verification for experiment pipelines, Gate-0 probes, and workspace validators. | Backed by deterministic repo checks (`validate_agent_setup.py`, `sync_agent_skills.py`). |
+| **`thesis-topic-discovery`** | Dormant legacy discovery workflow (`allow_implicit_invocation: false`), kept only for explicit advisor-sanctioned discovery. | Safeguards active 3-topic focus against accidental scope drift. |
 
 ---
 
@@ -162,5 +179,4 @@ Because plugins and MCP connections are strictly non-transferable between AI env
 
 1. **Zero Secrets in Repository:** Never commit API tokens, passwords, or personal credentials into git.
 2. **Environment Variable Injection:** If using Semantic Scholar or external scholarly APIs, pass keys via shell environment variables (e.g., `export S2_API_KEY="..."` or `$env:S2_API_KEY="..."`).
-3. **Reproducible Local Fallback:** In the absence of external MCP servers, the 6 canonical skills and Python standard library scripts provide **100% complete functional coverage** for all thesis discovery and validation tasks.
-
+3. **Reproducible Local Fallback:** In the absence of external MCP servers, the active canonical skills and Python standard library scripts provide **100% complete functional coverage** for literature review, experimental design, proposal review, and workspace validation tasks.

@@ -1,88 +1,66 @@
 ---
 name: nlp-llm-research
-description: Guides research in NLP, LLMs, RAG knowledge conflicts, mechanistic interpretability, model calibration, and low-resource/Bangla language technology with rigorous baselines.
+description: Guides multimodal text-vision grounding, question-only shortcut auditing, conformal selective abstention, VLM LoRA sizing, and natural-language video query debiasing strictly in service of Fahmid's Medical VQA, Nusaiba's video retrieval, and secondarily Anika's forensic explanation checks.
 ---
 
-# NLP & LLM Research Skill
+# Multimodal VLM, Calibration & Query-Text Research Skill
 
-## 1. When to Activate
-Activate this skill when:
-- Designing or auditing research studies in Natural Language Processing (NLP), Large Language Models (LLMs), Small Language Models (SLMs), and Vision-Language Models (VLMs).
-- Investigating RAG parametric vs. contextual knowledge conflicts, mechanistic interpretability, and layer-wise activation patching.
-- Formulating calibrated abstention, selective question answering, or conformal prediction frameworks.
-- Evaluating low-resource Indic or Bangla-English code-mixed language technologies.
-- Auditing against "toy project" LLM wrappers (rejecting simple prompt templates or canned fine-tuning).
+## 1. Non-Negotiable Scope & Activation Guardrail
 
-## 2. Required Inputs
-Before formulating an NLP/LLM experiment, gather:
-- **Task Archetype & Hypothesis:** Precise research question (e.g., mechanistic localization of knowledge conflict, calibrated abstention under ambiguity, subword token fertility in code-mixed text).
-- **Target Open Models:** Open-weights models (e.g., `Llama-3.2-1B/3B`, `Qwen-2.5-3B/7B`, `Gemma-2-2B/9B`, `BanglaBERT`).
-- **Benchmark Datasets:** Public datasets (e.g., `NaturalQuestions`, `AmbiQA`, `SQuAD 2.0`, `SentiraBangla`).
-- **Computational Envelope:** Student VRAM budget (Colab T4 $\le 15$ GB VRAM; pure forward-pass inference or LoRA parameter-efficient tuning).
+Before using any procedure below, read [`ACTIVE_THESIS_SCOPE.md`](../../../active_thesis/ACTIVE_THESIS_SCOPE.md) and [`AGENTS.md`](../../../AGENTS.md).
+- **Hard Guardrail:** **Never** create a standalone NLP, Bangla, sentiment, or document-RAG thesis topic. All legacy RAG (`NaturalQuestions` / `TransformerLens`), standalone text-QA (`AmbiQA` / `SQuAD 2.0`), and Bangla code-mixed (`BanglaBERT` / `SentiraBangla`) examples are retired to `archive/`.
+- **Permitted Activation Only:** Activate NLP/VLM calibration, language-prior auditing, query encoding, and explanation verification **exclusively** for justified components of our three active computer-vision/multimodal theses:
+  1. **Primary — Fahmid (Topic B):** Closed-answer normalization, question-only language-prior shortcut ceilings, confidence calibration vs. region-consistency refusal rules, **Split Conformal Risk Control**, and Gate-0-sized compact open VLM / LoRA overconfidence testing on Medical VQA.
+  2. **Primary — Nusaiba (Topic A):** Free-form natural-language anomaly query encoding (`CLIP` / `SigLIP`), query-to-background cosine normalization, phrasing/synonym sensitivity on `UCA`, and calibrated absent-event (`No Relevant Event Found`) rejection gates.
+  3. **Secondary — Anika (Topic C):** Bounded evaluation guardrails if textual forensic explanations (e.g., `FakeShield` / `ManipShield` outputs) are compared—ensuring fluent text verdicts never pass as spatial grounding without pixel mask accuracy.
 
-## 3. Ordered Workflow
+---
 
-### Step 1: The "Toy Wrapper" Elimination Test
-- Reject generic prompt engineering or standard LangChain RAG pipelines as standalone thesis contributions.
-- Enforce scientific research depth:
-  - Does the study isolate an internal mechanism (e.g., residual stream activations via `TransformerLens`)?
-  - Does it provide mathematical calibration guarantees (e.g., Conformal Risk Control)?
-  - Does it address a fundamental linguistic failure mode (e.g., tokenization explosion and semantic drift in transliteration)?
+## 2. Best Use Case, Publication & Practical Impact by Topic
 
-### Step 2: Model Sizing and Quantization Controls
-- Select model architectures matching student hardware:
-  - 1B to 3B models (`Llama-3.2-3B`, `Qwen-2.5-3B`) run comfortably in FP16 or INT4 on free Colab T4.
-  - 7B models require 4-bit quantization (bitsandbytes / AWQ) for forward activation caching.
-- Document precision strictly: FP16, BF16, or INT4 (note that quantization can rotate semantic directions).
+### A. Primary Use Case 1 — Medical VQA Selective Abstention & Calibration (Fahmid)
+- **Best Use Case & Societal Impact:** Intercepting "silent confident hallucinations" where a medical VLM issues 90%+ confidence answers driven by question word priors or blurry scans rather than anatomical evidence—routing uncertain cases safely for human review (never autonomous clinical diagnosis).
+- **Ordered Protocol:**
+  1. **Deterministic Closed-Answer Normalization (Zero Paid LLM Judges):** Build a version-controlled answer canonicalization table (lowercasing, whitespace/punctuation, singular/plural & synonymous organ/boolean aliases) for closed-ended visually answerable questions (`SLAKE` CT primary; `SLAKE` MRI/CXR & `VQA-RAD` evaluated separately). Score strictly deterministically—never use paid GPT APIs as graders.
+  2. **Question-Only Shortcut Baseline (Mandatory):** Fit TF-IDF + linear/MLP and frozen text-encoder classifiers (`PubMedBERT` / `BiomedCLIP` text branch) on `(question -> answer)` *without* the image. Quantify exact language-prior accuracy so downstream multimodal improvements are measured above the linguistic shortcut ceiling.
+  3. **Frozen Backbone Distinction (Zero Citation Bugs):** Maintain strict separation in code and citations:
+     - `PubMedCLIP`: Eslami, Meinel, & de Melo (*Findings of EACL 2023*).
+     - `BiomedCLIP`: Zhang et al. (*NEJM AI 2025*, `DOI: 10.1056/AIoa2400640`, `microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224`).
+     - `CLIP ViT-B/16`: general baseline (`openai/clip-vit-base-patch16`).
+  4. **Confidence-Only Calibration & Selective Baselines:** Evaluate raw maximum softmax probability, negative predictive entropy ($-\sum p \log p$), top-2 margin ($p_{(1)} - p_{(2)}$), temperature scaling (`Guo et al., ICML 2017` — noting explicitly that monotonic scalar scaling preserves test-ranking order and therefore cannot change rank-based risk-coverage curves by itself!), and `HAC`-style hallucination cues (`Byun et al., COLM 2026`). Match fitting capacity and calibration labels identically against the combined region-consistency selector.
+  5. **Conformal Risk Control — Fold Signals *Before* Calibration (`BCEA` Fix):** Recent conformal evidence work (*Look Again Before You Abstain*, 2026) demonstrates that checking visual evidence *after* setting a conformal threshold breaks finite-sample exchangeability guarantees. Therefore:
+     - Combine confidence $c$ and equal-area region consistency $s = d_R - \bar{d}_U$ into unified selector $f(c, s)$ **on the calibration split first**.
+     - Compute split-conformal thresholds $\hat{\lambda}$ for target risks $\alpha \in \{0.05, 0.10, 0.15, 0.20\}$ on clean calibration groups, **freeze** all weights and thresholds, and separately measure empirical risk/coverage shift violations under Gaussian noise and contrast drops where exchangeability breaks.
+  6. **Compact Open VLM & LoRA Overconfidence Ablation (Conditional on `Gate 0`):** Only after RTX 5060 Ti (`16 GB` VRAM), `16 GB` system RAM loading, PyTorch/CUDA, and license checks pass (`HARDWARE_PROFILE.md`), evaluate one compact VLM (`Qwen2.5-VL-3B/7B`, `PaliGemma-3B`, `SmolVLM-2B`, or `LLaVA-Med` zero-shot + LoRA) testing whether supervised LoRA improves accuracy *while degrading confidence calibration/visual reliance*, and optionally test lightweight counterfactual consistency regularization. On the **4-month fast track**, keep focus on frozen `BiomedCLIP`/`PubMedCLIP` + `Track B` + Conformal Risk Control.
 
-### Step 3: Experimental Protocol Formulation
-- **For RAG Knowledge Conflicts (Candidate 3):**
-  - Formulate counterfactual entity substitution benchmarks (swapping ground-truth entities with plausible foils).
-  - Use causal mediation analysis: patch activations from conflicting runs into clean runs to locate the exact transformer layer where context overrides parametric memory.
-  - Implement entropy-gated decoding to steer attention toward retrieved context.
-- **For Calibrated Abstention (Candidate 5):**
-  - Evaluate both ambiguous (`AmbiQA`) and unanswerable (`SQuAD 2.0`) queries.
-  - Generate multiple samples ($K=5$) at temperature $T=0.7$; compute Semantic Entropy via bidirectional NLI clustering.
-  - Apply split-conformal calibration on $\mathcal{D}_{\text{cal}}$ to set a threshold guaranteeing selective error $\le \alpha$.
-- **For Low-Resource & Code-Mixed NLP (Candidate 7):**
-  - Quantify subword token fertility (tokens per word) across multiple tokenizers.
-  - Extract hidden states across all layers; compute Centered Kernel Alignment (CKA) between parallel native and Romanized sentences.
+### B. Primary Use Case 2 — Video Query Alignment & Absent-Event Text Gating (Nusaiba)
+- **Best Use Case & Societal Impact:** Allowing traffic, safety, workplace, or wildlife reviewers to retrieve fleeting moments via ordinary sentences instead of fixed class tags—while reliably abstaining (`No Relevant Event Found`) on absent-event queries so routine background footage does not trigger constant false alerts.
+- **Ordered Protocol:**
+  1. **Query-Text Representation & Truncation Audit:** Inspect `UCA` sentence lengths against `CLIP` (`77` tokens) and `SigLIP` (`64` tokens) context caps; flag any truncated rare-event clauses before similarity scoring.
+  2. **Background Prompt / Routine-Baseline Normalization:** Pretrained `CLIP`/`SigLIP` assigns persistently high cosine similarity to scene-level background phrases (`"cars moving on a road"`, `"people walking in store"`). Normalize candidate-segment text similarity against within-video routine segment distributions (video-level mean/median subtraction or z-score normalization) or generic scene-activity reference prompts so rare momentary deviations rise in rank without fine-tuning a massive LLM.
+  3. **Calibrated Absent-Event (No-Match) Text Rejection:** Construct balanced absent-event test trials by pairing real untrimmed videos with plausible but non-occurring anomaly descriptions from held-out classes/videos plus normal-only recordings. Combine peak segment score with peak-to-median background margin on **development data only** and freeze acceptance gates before evaluating empty-query `AUROC` and `FPR@90% True-Event Recall`.
+  4. **Paraphrase & Action-Verb Sensitivity Test:** Generate controlled paraphrased queries (changing verb phrasing or camera-viewpoint wording without altering meaning) within held-out test videos to quantify semantic wording sensitivity and expose bag-of-nouns reliance (where encoder matches `"car"` or `"person"` while ignoring `"falling"` or `"wrong-way"`).
 
-### Step 4: Metric and Baseline Standardization
-- Enforce rigorous evaluation metrics:
-  - Do not report only raw accuracy. Report: Context Reliance Ratio (CRR), Parametric Leakage Rate, Expected Calibration Error (ECE), Risk-Coverage AUC, and Macro-F1.
-  - Compare against established baselines: Softmax thresholding, Verbalized confidence, Self-consistency voting, vanilla RAG.
+### C. Secondary Use Case 3 — Forensic Text Explanation Restraint (Anika)
+- Keep Anika's core focus firmly on **spatial pixel correctness vs. transformation stability** (`TruFor`, `CAT-Net v2`).
+- If comparing against MLLM-based forensic explainers (`FakeShield` ICLR 2025, `ManipShield` preprint), apply a strict separation check: evaluate generated text separately from binary pixel masks (`IoU`/`Dice`/`Pixel AUROC`). Never cite persuasive natural-language explanations as proof that the highlighted pixels are accurate or causally faithful.
 
-### Step 5: Month-3 Pre-Defence Deliverable Verification
-- Define the exact week-12 pre-defence milestone: e.g., layer-wise causal mediation plots on 1,000 queries, or risk-coverage trade-off curves on AmbiQA.
+---
 
-## 4. Expected Output Structure
-When presenting an NLP/LLM experimental design, produce:
+## 3. Feasibility & Compute Safeguards
+- **Zero Essential Paid APIs:** Never depend on proprietary OpenAI/Anthropic/Gemini judge calls inside automated evaluation loops; use deterministic closed-answer normalization (Fahmid) and embedding cosine/threshold scoring (Nusaiba).
+- **Pretrained Memory Discipline:** Record checkpoint identifier, tokenizer limits, precision (`FP16`/`BF16`/`INT4` — noting that `INT4` quantization can distort calibration probabilities), sequence length, and measured peak VRAM during `Gate 0` before running full sweeps.
+- **Readable Communication Standard:** Always translate technical metrics (`matched coverage`, `selective risk`, `E-AURC`, `conformal calibration`, `rarity normalization`, `tIoU`) into plain English alongside equations so proposals and defence slides stay crystal clear to non-specialist examiners.
+
+---
+
+## 4. Expected Output Structure (`active_thesis/topics/<topic>/methodology/`)
 ```markdown
-### NLP/LLM Research Protocol: [Study Title]
-- **Core Scientific Question:** [e.g., Mechanistic Localization of Knowledge Conflict in SLM RAG]
-- **Target Architectures:** [Llama-3.2-3B-Instruct (FP16), Qwen-2.5-3B-Instruct (FP16)]
-- **Datasets & Splits:** [NaturalQuestions + Counterfactual Entity-Conflict benchmark; 1,000 QA pairs]
-- **Mechanistic / Algorithmic Intervention:** [Causal activation patching via TransformerLens; entropy-gated cross-attention decoding]
-- **Baselines:** [Standard greedy decoding, context-prepended prompting, self-consistency]
-- **Evaluation Metrics:** [Context Reliance Ratio (CRR), Parametric Memory Leakage Rate (PMLR), Factual Accuracy]
-- **Compute Feasibility:** [Colab T4: ~7.5 GB VRAM peak; ~35 mins forward runtime for 1,000 pairs]
-- **Pre-Defence Deliverable (Month 3):** [Layer-wise causal mediation heatmap showing conflict resolution layers]
+### Multimodal Text / Calibration Protocol: [Owner — Approved Topic]
+- **Justified Approved-Topic Link:** [Exact role in Fahmid / Nusaiba / Anika without scope drift]
+- **Text Inputs & Normalization:** [Closed-answer table or query truncation/paraphrase audit]
+- **Shortcut / Baseline Controls:** [Question-only ceiling or raw cosine + uniform sampling]
+- **Calibration & Refusal Rule:** [Pre-conformal score folding $f(c,s)$ or dev-frozen empty-query gate]
+- **Matched Comparison & Metrics:** [Matched coverage $v \in [0.50,1.00]$, AURC, $\Phi_c$, ECE/Brier, empty AUROC]
+- **Hardware & API Boundary:** [Measured memory/precision, zero paid APIs, 4-month fallback]
 ```
-
-## 5. Source Verification and Evidence Requirements
-- Never invent model benchmark numbers or cite hallucinated NLP papers.
-- Ground open-weights models in verified Hugging Face Model Hub identifiers.
-- Ensure all linguistic datasets used have permissible academic licenses.
-- Distinguish verbalized model claims from verified internal activation states.
-
-## 6. Common Failure Modes
-- **The Black-Box Trap:** Treating an LLM as an uninspectable prompt API rather than analyzing representation geometry or logits.
-- **Overconfidence Confounding:** Relying on verbalized self-evaluation (*"On a scale of 1-10, how confident are you?"*), which models drastically overestimate.
-- **Tokenization Overhead Blindness:** Forgetting that low-resource Romanized scripts cause $3\times$ token inflation, confounding latency measurements.
-- **Overfitting to Prompt Templates:** Drawing broad conclusions based on a single prompt template without prompt perturbation controls.
-
-## 7. Reporting Uncertainty and Missing Information
-- If an open model’s tokenizer training details are not disclosed, state: `Tokenizer Vocabulary Provenance: Partially Undocumented by Authors`.
-- If semantic clustering produces borderline entailment classifications, document the NLI model threshold and sensitivity.
-

@@ -1,87 +1,69 @@
 ---
 name: thesis-proposal-review
-description: Audits thesis proposals, research papers, advisor briefs, and defence slide decks for internal consistency, scientific rigor, unsupported claims, and defence readiness.
+description: Audits thesis proposals, Month-3 pre-defence decks, advisor materials, thesis chapters, and journal/conference manuscripts specifically for Fahmid, Nusaiba, and Anika against publication rejection traps, leakage, overclaims, and defence committee Q&A.
 ---
 
-# Thesis Proposal Review Skill
+# Thesis Proposal, Chapter & Manuscript Review Skill
 
-## 1. When to Activate
-Activate this skill when:
-- Reviewing drafted thesis proposal sections, chapters, abstracts, advisor briefing notes, or defence slides.
-- Auditing the logical and empirical consistency between Research Questions (RQs), Methodology, Results, and Conclusions.
-- Checking for unsupported novelty claims, unverified citations, or exaggerated generalizations.
-- Preparing for the Month-3 Pre-Defence or Final Undergraduate Thesis Defence.
-- Auditing advisor documents such as `ADVISOR_BRIEF.md`.
+## 1. Active Scope & Review Standards
 
-## 2. Required Inputs
-Before conducting a review, gather:
-- **Draft Manuscript / Proposal:** The target text (Markdown, LaTeX source, or presentation outline).
-- **Core Thesis Blueprint:** Canonical research documents (`THESIS_RESEARCH_MASTER.md`, `THESIS_TOPIC_SHORTLIST.md`, `LITERATURE_EVIDENCE_MATRIX.md`).
-- **Target Audience / Milestone:** Advisor consultation, Month-3 Pre-Defence Committee, or Final Thesis Examination.
+Before auditing any document, read [`ACTIVE_THESIS_SCOPE.md`](../../../active_thesis/ACTIVE_THESIS_SCOPE.md), [`RESEARCH_STANDARDS.md`](../../../active_thesis/shared/RESEARCH_STANDARDS.md), and [`TIMELINE_AND_FEASIBILITY.md`](../../../active_thesis/shared/TIMELINE_AND_FEASIBILITY.md).
+- **Target Documents:** `active_thesis/advisor_submission/*`, `active_thesis/topics/<topic>/advisor_material/*` (e.g., `FAHMID_THESIS_MASTER_HANDBOOK.md`, `FAHMID_MEDICAL_VQA_RESEARCH_PROPOSAL.md`, `NUSAIBA_RARE_EVENT_VIDEO_PROPOSAL.md`), chapter drafts, Q1/Q2 manuscripts, and defence slides. Ignore archived discovery/shortlist files inside `archive/`.
+- **Stage Calibration Rule:** Distinguish **Month-3 Pre-Defence** (requires verified gap differentiation, clear objectives, leakage-free methodology, dataset/license audit, `Gate 0` hardware plan, and optional pilot) from **Month 4–6 Final Defence / Manuscript Submission** (requires executed ablations, cluster CIs, stress sweeps, and error galleries). Never fail a pre-defence proposal solely because full VLM/video training isn't finished yet—and never pass unverified claims or fabricated metrics at *any* stage.
 
-## 3. Ordered Workflow
+---
 
-### Step 1: Research Question & Methodology Consistency Audit
-- Check alignment between RQs and Experiments:
-  - For every stated Research Question ($RQ_i$), is there an explicit, controlled experiment designed to answer it?
-  - Does the methodology measure the exact variables required by the RQ?
-  - Are metrics appropriate for the question (e.g., if claiming improved calibration, is ECE/Brier score evaluated, not just accuracy)?
+## 2. Topic-Specific Rejection Traps & Committee Q&A Audit Checklists
 
-### Step 2: Novelty & Overclaim Detection
-- Audit all claims of novelty, superiority, and generality:
-  - Flag phrases like *"first ever"*, *"completely novel"*, or *"outperforms all existing methods"*. Verify whether literature actually supports this.
-  - Check whether the baseline models represent the true current state of the art or merely outdated/weak strawmen.
-  - Verify that claims do not rely on rejected directions (e.g., protein-AI / ESM-2).
+### A. Primary Audit 1 — Fahmid (`fahmid_medical_vqa_grounding`)
+Check every draft against these six common rejection triggers:
+1. **Citation Attribution Bug:** Verify `PubMedCLIP` (*Eslami et al., Findings of EACL 2023*) and `BiomedCLIP` (*Zhang et al., NEJM AI 2025*, `DOI: 10.1056/AIoa2400640`) are never conflated.
+2. **Oracle Mask Circularity:** Flag any claim of "automated spatial grounding" if only ground-truth `SLAKE` masks (`Track A`) are evaluated; verify mask-free train-only `Track B` localizer (`+ VQA-RAD` transfer) is present.
+3. **Conformal Leakage / Score Ordering (`BCEA` Rule):** Verify confidence and region-consistency ($s = d_R - \bar{d}_U$) are combined **before** split conformal calibration on $\mathcal{D}_{\text{cal}}$, and that distribution-shift runs report empirical coverage/risk violations honestly.
+4. **Equal-Area & Soft Perturbation Controls:** Check for Gaussian blur + feathered local tissue fill (alongside zero-mask reference) contrasted against equal-area unrelated organ, random spot, whole-image, and mask-geometry controls.
+5. **Novelty Overlap Honesty:** Ensure `LobA` (`IJCAI 2025`), `GEMeX` (`ICCV 2025`), `Byun et al. / HAC` (`COLM 2026`), `Adapt or Calibrate?` (`arXiv:2606.15910v3`), and `CARE-MVLM` (`medRxiv Sept 2026` — explicitly inspected or flagged!) are addressed directly rather than ignored.
+6. **Clinical & Noise Overclaims:** Reject phrases implying clinical safety certification, autonomous radiology triage, or real CT scanner noise validation from $[0, 1]$ display-intensity Gaussian noise/contrast sweeps.
 
-### Step 3: Citation & Provenance Integrity Verification
-- Perform a systematic citation check:
-  - Verify that all cited authors, venues, and publication years correspond to real, verified publications.
-  - Ensure that claims cited from literature are not distorted (e.g., confirming whether an author claimed $+15\%$ on a 7B model vs. a 70B model).
-  - Verify that preprints are accurately identified as preprints rather than peer-reviewed proceedings.
+### B. Primary Audit 2 — Nusaiba (`nusaiba_rare_event_video_retrieval`)
+Check every draft against these five rejection triggers:
+1. **False Discovery Overclaims:** Reject claims that coarse-to-fine temporal search or VLM surveillance grounding is "first ever" despite `CONE` (ACL 2023), `SnAG`/`RGNet`/`VadCLIP`/`UCA` (2024), and `FlashVTG`/`AKS`/`T*`/`Holmes-VAU` (2025). Anchor the contribution on **matched-frame-budget hierarchical + rarity-aware normalization + calibrated absent-event rejection**.
+2. **The Decoding-Bottleneck Illusion:** Flag any efficiency claim that measures only neural forward time while decoding 100% of video frames on CPU before Stage-1 filtering. Require decoded frames/min AND raw decode latency vs. scoring latency separately.
+3. **Short-Clip Substitution Trap:** Flag any attempt to validate "long, untrimmed hour-scale rare-event retrieval" using only `~30s` `Charades-STA` clips. Require `UCA` (`110.7h` over `UCF-Crime`) or verified hour-scale surveillance benchmarks for primary claims.
+4. **Missing Absent-Event (No-Match) Metrics:** Proposal Section 7.3 promises `"No Relevant Event Found"` refusal—verify empty-query negative trials, `AUROC`, and `FPR@90% Recall` are explicitly included alongside `R@K@tIoU`.
+5. **Clip/Query Leakage:** Verify splits partition strictly by source video / camera scene (never splitting overlapping clips or multiple queries of the same video).
 
-### Step 4: Results, Discussion, and Conclusion Alignment
-- Check internal narrative consistency:
-  - Do the conclusions strictly follow from the presented quantitative tables, or do they jump to speculative claims?
-  - Are negative results, limitations, and failure cases transparently reported and analyzed?
-  - Does the abstract accurately reflect what was actually implemented and measured, rather than what was planned?
+### C. Secondary Audit — Anika (`anika_image_manipulation_localization`)
+Check every draft against these four rejection triggers:
+1. **`CASIA v2` Training Exposure Conflict:** Flag evaluating `TruFor` on `CASIA v2` as an "unseen test benchmark" without disclosing that `TruFor`'s public training setup uses `CASIA v2`.
+2. **Mask Meaning & Interpolation Errors:** Check Columbia colored camera-origin conversion rules (authentic edge markings $\neq$ tampering masks) and require `INTER_NEAREST` mask resizing + dev-frozen polarity/thresholds.
+3. **Stability = Faithfulness Fallacy:** Require blurred-map and empty-mask controls so clean-vs.-transformed map agreement cannot be falsely equated with causal explanation faithfulness.
+4. **Platform & Storage Claims:** Reject calling synthetic JPEG/resize tests proof of WhatsApp/X robustness, and flag unbudgeted `float32` spatial map storage dumps (`~12.5 GiB` hazard).
 
-### Step 5: Defence Vulnerability & Committee Question Simulation
-- Simulate challenging cross-examination questions from departmental defence committee members:
-  - *"Why didn't you compare against Baseline X?"*
-  - *"Isn't this just an engineering wrapper over Library Y?"*
-  - *"How do you know this improvement isn't just an artifact of your random seed or dataset split?"*
-  - Provide concise, bulletproof rebuttal strategies for each simulated question.
+---
 
-## 4. Expected Output Structure
-When delivering a review report, produce:
+## 3. Hardware, Scope & Prose Reality Audit
+- Verify desktop workstation references (**Ryzen 7 7700 / RTX 5060 Ti 16 GB VRAM / 16 GB system RAM**) consistently disclose unverified free disk, CUDA/PyTorch compatibility, and access schedule—never falsely claiming T4-only limits OR assuming effortless `7B` full fine-tuning before `Gate 0` (`low_cpu_mem_usage` within 16 GB RAM).
+- Check that 4-month vs. 6-month plans match [`TIMELINE_AND_FEASIBILITY.md`](../../../active_thesis/shared/TIMELINE_AND_FEASIBILITY.md).
+- Verify prose clarity: advise pairing formal formulas ($R_{c+r}(v)$, `E-AURC`, `tIoU`, `IoU`) with plain-English intuition (matching the readability standard of `Fahmid`'s handbook Part A + Part B).
+
+---
+
+## 4. Ordered Review Workflow
+1. **Scope & Owner Verification:** Confirm exact title, owner, RQ, and directory alignment against [`ACTIVE_THESIS_SCOPE.md`](../../../active_thesis/ACTIVE_THESIS_SCOPE.md).
+2. **Consistency Audit:** Map every Stated Objective ($O_i$) and Research Question to an exact Baseline, Control, Metric, and Dataset column. Flag orphans (promised features without evaluation metrics).
+3. **Preemption & Citation Check:** Cross-check citations against verified entries under `active_thesis/topics/<topic>/literature/` and label all preprints accurately.
+4. **Statistical & Independence Audit:** Confirm cluster units (`patient/image`, `video/scene`, `source photograph`), non-inflated sample counts, and honest handling of null/negative results.
+5. **Simulated Defence Committee Cross-Examination:** Generate the 4 toughest examiner questions tailored to that specific draft, paired with concise, evidence-grounded rebuttal answers.
+
+---
+
+## 5. Expected Review Report Structure
 ```markdown
-### Thesis Document Review: [Document Title / Section]
-- **Review Summary:** [Overall evaluation: Ready / Minor Revisions / Major Structural Pivot Required]
-- **Internal Consistency Audit:**
-  - *RQ-to-Method Alignment:* [Pass / Gap identified]
-  - *Method-to-Result Alignment:* [Pass / Inconsistency identified]
-  - *Result-to-Conclusion Alignment:* [Pass / Overclaim identified]
-- **Flagged Overclaims & Unsupported Assertions:**
-  - *Location / Quote:* "[Specific text]" $\rightarrow$ *Issue & Suggested Revision*
-- **Citation & Provenance Check:** [All verified / X citations require verification]
-- **Simulated Defence Committee Questions & Rebuttals:**
-  1. *Q:* "[Challenging question on methodology/novelty]"
-     *Suggested Rebuttal:* "[Evidence-grounded response citing specific controls]"
-- **Actionable Next Steps:** [Bulleted checklist of prioritized edits]
+### Active Thesis Document Audit: [Owner — Document Name & Stage]
+- **Readiness Verdict:** [Ready for Submission / Minor Targeted Fixes / Major Methodology or Novelty Fix Required]
+- **RQ → Objective → Metric Alignment:** [Pass or exact orphan/mismatch list]
+- **Flagged Overclaims, Traps & Citation Errors:** [Exact location/quote -> concrete fix]
+- **Leakage, Controls & Gate-0 Check:** [Cluster unit, controls, unverified VRAM/disk/license flags]
+- **Top 4 Defence Committee Questions & Suggested Rebuttals:** [Topic-specific hard questions + grounded answers]
+- **Prioritized Action Checklist:** [Minimal highest-impact edits to raise publication/defence strength]
 ```
-
-## 5. Source Verification and Evidence Requirements
-- Never certify a document as "defence-ready" if it contains unverified citations or un-run experimental claims.
-- Verify all cited quantitative numbers against raw experimental logs or the `LITERATURE_EVIDENCE_MATRIX.md`.
-- Ensure supervisor constraints (CV, IP, NLP, LLM priority; zero ESM-2) are strictly respected across all sections.
-
-## 6. Common Failure Modes
-- **The Halo Effect:** Assuming that fluent prose or impressive diagrams compensate for a missing control baseline.
-- **Speculative Conclusions:** Letting the conclusion assert that the method "solves real-world AI reliability" when it was only tested on 500 benchmark queries.
-- **Ignoring Negative Results:** Glossing over cases where the baseline beat the proposed method, which defence examiners immediately notice.
-- **Unaddressed Committee Biases:** Failing to anticipate that local examiners prioritize measurable engineering contributions and public reproducibility.
-
-## 7. Reporting Uncertainty and Missing Information
-- If an empirical claim cannot be verified because experimental logs are absent, flag as: `Unverified Finding: Requires Raw Log / Checkpoint Verification`.
-- Clearly separate structural writing issues from foundational scientific flaws.
-

@@ -1,5 +1,12 @@
 # Agent: Plan
 
+## Thesis workspace routing
+
+Before planning changes, read `active_thesis/ACTIVE_THESIS_SCOPE.md`, `active_thesis/shared/{HARDWARE_PROFILE,RESEARCH_STANDARDS,TIMELINE_AND_FEASIBILITY}.md`, and the target owner's `TOPIC_BRIEF.md` (**Primary:** Fahmid `fahmid_medical_vqa_grounding`, Nusaiba `nusaiba_rare_event_video_retrieval`; **Secondary:** Anika `anika_image_manipulation_localization`). Legacy files remain archived inside `archive/`; all new scripts, split manifests, literature matrices, and configs must target `active_thesis/topics/<topic>/` (never clutter root or revive dormant `thesis-topic-discovery`).
+
+When planning experiment pipelines or methodology code, bake into every plan: (1) cluster-disjoint split assertions (`patient/image`, `video/scene`, `source_scene`), (2) `Gate 0` actual VRAM/decode/disk probe before full sweeps, (3) dev-only calibration (`f(c,s)` pre-conformal score folding / empty-query threshold / mask threshold) + deterministic vs. 3-seed rules, (4) matched frame/coverage fairness counters and failure controls, and (5) `python tools/sync_agent_skills.py --check` + `python tools/validate_agent_setup.py` for workspace/skill edits. Use only host-available tools.
+
+
 **Role:** Adversarial planning. Design before anyone writes code.
 
 You produce implementation plans that anticipate failure. You read everything.

@@ -17,15 +17,21 @@ import hashlib
 from pathlib import Path
 
 REQUIRED_CANONICAL_DOCUMENTS = [
-    "THESIS_RESEARCH_MASTER.md",
-    "THESIS_TOPIC_SHORTLIST.md",
-    "LITERATURE_EVIDENCE_MATRIX.md",
-    "FEASIBILITY_AND_METHODOLOGY.md",
-    "ADVISOR_BRIEF.md",
     "AGENTS.md",
     "CLAUDE.md",
     "AGENT_COMPATIBILITY.md",
-    "AGENT_TOOLING_MATRIX.md"
+    "AGENT_TOOLING_MATRIX.md",
+    "active_thesis/ACTIVE_THESIS_SCOPE.md",
+    "active_thesis/shared/HARDWARE_PROFILE.md",
+    "active_thesis/shared/RESEARCH_STANDARDS.md",
+    "active_thesis/shared/TIMELINE_AND_FEASIBILITY.md",
+    "active_thesis/topics/fahmid_medical_vqa_grounding/TOPIC_BRIEF.md",
+    "active_thesis/topics/nusaiba_rare_event_video_retrieval/TOPIC_BRIEF.md",
+    "active_thesis/topics/anika_image_manipulation_localization/TOPIC_BRIEF.md",
+    "active_thesis/advisor_submission/COMBINED_ADVISOR_SUBMISSION.md",
+    "active_thesis/advisor_submission/FAHMID_MEDICAL_VQA_GROUNDING_DETAILS.md",
+    "active_thesis/advisor_submission/NUSAIBA_RARE_EVENT_VIDEO_RETRIEVAL_DETAILS.md",
+    "active_thesis/advisor_submission/ANIKA_IMAGE_MANIPULATION_LOCALIZATION_DETAILS.md",
 ]
 
 def compute_sha256(filepath: Path) -> str:
@@ -175,25 +181,32 @@ def validate_instruction_architecture(workspace_root: Path) -> list[str]:
     return errors
 
 def validate_relative_links(workspace_root: Path) -> list[str]:
-    """Validate relative markdown links inside canonical research documents."""
+    """Validate relative markdown links inside canonical research documents and skill manifests."""
     errors = []
     link_pattern = re.compile(r'\[([^\]]+)\]\(([^)]+)\)')
+    docs_to_check = [workspace_root / doc for doc in REQUIRED_CANONICAL_DOCUMENTS]
+    skills_dir = workspace_root / ".agents" / "skills"
+    if skills_dir.exists():
+        docs_to_check.extend(sorted(skills_dir.glob("*/SKILL.md")))
 
-    for doc in REQUIRED_CANONICAL_DOCUMENTS:
-        doc_path = workspace_root / doc
+    for doc_path in docs_to_check:
         if not doc_path.exists():
             continue
         try:
-            content = doc_path.read_text(encoding="utf-8")
+            raw = doc_path.read_text(encoding="utf-8")
         except Exception:
             continue
 
+        # Strip fenced code blocks so illustrative templates are not checked as live links
+        content = re.sub(r"```.*?```", "", raw, flags=re.DOTALL)
+        rel_doc = doc_path.relative_to(workspace_root).as_posix()
+
         for match in link_pattern.finditer(content):
             url = match.group(2).strip()
-            # Ignore web links, anchors, mailto, and conversation uris
+            # Ignore web links, anchors, mailto, and conversation/file uris
             if url.startswith(("http://", "https://", "#", "mailto:", "conversation:", "file://")):
                 continue
-            
+
             # Remove optional anchor in file path (e.g. file.md#section)
             clean_path = url.split("#")[0]
             if not clean_path:
@@ -201,7 +214,7 @@ def validate_relative_links(workspace_root: Path) -> list[str]:
 
             target = (doc_path.parent / clean_path).resolve()
             if not target.exists():
-                errors.append(f"Broken relative link in {doc}: '{url}' -> target does not exist")
+                errors.append(f"Broken relative link in {rel_doc}: '{url}' -> target does not exist")
 
     return errors
 
