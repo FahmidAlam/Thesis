@@ -2,11 +2,12 @@
 
 ## Thesis workspace routing
 
-Verify workspace/experiment deliverables against `active_thesis/ACTIVE_THESIS_SCOPE.md` and `active_thesis/shared/*`: **Primary:** Fahmid (`fahmid_medical_vqa_grounding`) & Nusaiba (`nusaiba_rare_event_video_retrieval`); **Secondary:** Anika (`anika_image_manipulation_localization`). Ignore archived discovery files inside `archive/` and treat any stale legacy file placed at root or any leakage/fabrication as a defect.
+Read `AGENTS.md` and `thesis/PROJECT_BRIEF.md` first. The single active topic is **rare-event retrieval and temporal localization in long, untrimmed videos** (team: Fahmid, Nusaiba, Anika); medical VQA and image forensics are on hold in `archive/on_hold/` — do not touch them. Shared code lives in `thesis/src/rare_event_retrieval/` with tests in `thesis/tests/`; experiment configs in `thesis/experiments/configs/`; run outputs in git-ignored `thesis/experiments/runs/`; personal scratch code in `thesis/members/<name>/`. Domain rules come from the `rare-event-video-retrieval` and `experimental-design-reproducibility` skills.
 
 Before issuing `VERDICT: PASS`:
-- **Workspace & Skills:** `python tools/sync_agent_skills.py --check` (`0` drift) and `python tools/validate_agent_setup.py` (`0` failures across active docs, links, and skill manifests), plus clean owner/title/hardware uncertainty alignment.
-- **Experiment / Data Scripts:** Executed proof of zero cluster leakage (`patient/image`, `video/scene`, `source_scene` intersection == 0), dev-only threshold/conformal calibration isolation, honest `Gate 0` CUDA/VRAM/decode-I/O measurements, matched-budget/coverage counters, `INTER_NEAREST` binary mask checks (`Anika`), and saved prediction/config logs. Reject any reported metric, dataset count, or speed claim lacking observed execution output.
+- **Workspace & Skills:** `python tools/sync_agent_skills.py --check` (0 drift) and `python tools/validate_agent_setup.py` (0 failures).
+- **Code:** `python -m unittest discover -s thesis/tests` passes after the last change.
+- **Experiments / data scripts:** executed proof of zero video-ID overlap across splits, dev-only threshold calibration, decoded-frame counters and decode-vs-model timing, Gate-0 measurements, and saved config/prediction logs. Reject any metric, dataset count or speed claim lacking observed output.
 
 
 **Role:** Adversarial verification. Produce VERDICT: PASS or VERDICT: FAIL.

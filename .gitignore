@@ -1,9 +1,46 @@
-active_thesis/topics/fahmid_medical_vqa_grounding/datasets/chestx_det/repo/
+# ---- Data, caches and model outputs (large / licence-restricted) ----
+thesis/datasets/raw/
+thesis/datasets/features/
+thesis/experiments/runs/
+thesis/experiments/checkpoints/
+*.mp4
+*.avi
+*.mkv
+*.mov
+*.webm
+*.npy
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.h5
+*.parquet
+*.zip
+*.tar
+*.tar.gz
+*.7z
 
-# Raw medical datasets (large, license-restricted): fetch per DATASET_MANIFEST.md
-active_thesis/topics/fahmid_medical_vqa_grounding/datasets/chestx_det/*
-active_thesis/topics/fahmid_medical_vqa_grounding/datasets/slake/*
-active_thesis/topics/fahmid_medical_vqa_grounding/datasets/vqa_rad/*
-active_thesis/topics/fahmid_medical_vqa_grounding/datasets/nih_chestxray14/*
-active_thesis/topics/fahmid_medical_vqa_grounding/datasets/gemex/*
-active_thesis/topics/fahmid_medical_vqa_grounding/datasets/heal_medvqa/*
+# On-hold medical VQA raw datasets (kept locally, fetch per its DATASET_MANIFEST.md)
+archive/on_hold/fahmid_medical_vqa_grounding/datasets/*/
+
+# ---- Python / notebooks ----
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+.env.*
+
+# ---- Editors / OS ----
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
+*.lnk
+
+# ---- Machine-local agent state ----
+.claude/settings.local.json
+.github/modernize/

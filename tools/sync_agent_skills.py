@@ -10,6 +10,7 @@ Usage:
     python tools/sync_agent_skills.py --check
     python tools/sync_agent_skills.py --sync
     python tools/sync_agent_skills.py --sync --force
+    python tools/sync_agent_skills.py --sync --force --prune   # also delete mirror files of removed skills
 """
 
 import os
@@ -118,7 +119,7 @@ def check_skills(canonical_dir: Path, mirror_dir: Path) -> int:
         print("RESULT: PERFECT MATCH. All canonical and mirror skills are in sync.")
         return 0
 
-def sync_skills(canonical_dir: Path, mirror_dir: Path, force: bool = False) -> int:
+def sync_skills(canonical_dir: Path, mirror_dir: Path, force: bool = False, prune: bool = False) -> int:
     """Synchronize canonical skills to the mirror directory."""
     print("=" * 70)
     print("AGENT SKILLS SYNCHRONIZATION")
@@ -169,8 +170,23 @@ def sync_skills(canonical_dir: Path, mirror_dir: Path, force: bool = False) -> i
                 else:
                     conflict_files.append(rel_path)
 
+    pruned_files = []
+    if prune:
+        for rel_path, m_path in sorted(mirror_files.items()):
+            if rel_path not in canonical_files and is_safe_relative_path(mirror_dir, m_path):
+                m_path.unlink()
+                pruned_files.append(rel_path)
+        # remove now-empty directories (deepest first)
+        for d in sorted((p for p in mirror_dir.rglob("*") if p.is_dir()), key=lambda p: len(p.parts), reverse=True):
+            if not any(d.iterdir()):
+                d.rmdir()
+
     # Print summary
     print(f"\nSynchronized / Unchanged : {len(unchanged_files)}")
+    if pruned_files:
+        print(f"Pruned From Mirror       : {len(pruned_files)}")
+        for f in pruned_files:
+            print(f"    - {f}")
     print(f"Newly Copied Files       : {len(copied_files)}")
     if forced_files:
         print(f"Overwritten (Forced)     : {len(forced_files)}")
@@ -221,6 +237,11 @@ def main():
         help="Explicitly allow overwriting divergent files in the mirror directory."
     )
     parser.add_argument(
+        "--prune",
+        action="store_true",
+        help="Delete mirror files that no longer exist in the canonical directory (e.g. removed skills)."
+    )
+    parser.add_argument(
         "--canonical-dir",
         type=Path,
         default=Path(".agents/skills"),
@@ -245,7 +266,7 @@ def main():
     if args.check:
         sys.exit(check_skills(canonical_dir, mirror_dir))
     elif args.sync:
-        sys.exit(sync_skills(canonical_dir, mirror_dir, force=args.force))
+        sys.exit(sync_skills(canonical_dir, mirror_dir, force=args.force, prune=args.prune))
 
 if __name__ == "__main__":
     main()

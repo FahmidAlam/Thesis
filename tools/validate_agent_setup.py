@@ -19,20 +19,35 @@ from pathlib import Path
 REQUIRED_CANONICAL_DOCUMENTS = [
     "AGENTS.md",
     "CLAUDE.md",
-    "AGENT_COMPATIBILITY.md",
-    "AGENT_TOOLING_MATRIX.md",
-    "active_thesis/ACTIVE_THESIS_SCOPE.md",
-    "active_thesis/shared/HARDWARE_PROFILE.md",
-    "active_thesis/shared/RESEARCH_STANDARDS.md",
-    "active_thesis/shared/TIMELINE_AND_FEASIBILITY.md",
-    "active_thesis/topics/fahmid_medical_vqa_grounding/TOPIC_BRIEF.md",
-    "active_thesis/topics/nusaiba_rare_event_video_retrieval/TOPIC_BRIEF.md",
-    "active_thesis/topics/anika_image_manipulation_localization/TOPIC_BRIEF.md",
-    "active_thesis/advisor_submission/COMBINED_ADVISOR_SUBMISSION.md",
-    "active_thesis/advisor_submission/FAHMID_MEDICAL_VQA_GROUNDING_DETAILS.md",
-    "active_thesis/advisor_submission/NUSAIBA_RARE_EVENT_VIDEO_RETRIEVAL_DETAILS.md",
-    "active_thesis/advisor_submission/ANIKA_IMAGE_MANIPULATION_LOCALIZATION_DETAILS.md",
+    "GEMINI.md",
+    "README.md",
+    "AGENT_SETUP.md",
+    ".github/copilot-instructions.md",
+    "thesis/PROJECT_BRIEF.md",
+    "thesis/TEAM.md",
+    "thesis/TASKS.md",
+    "thesis/DECISIONS.md",
+    "thesis/review_paper/README.md",
+    "thesis/review_paper/PROTOCOL.md",
+    "thesis/literature/README.md",
+    "thesis/literature/LITERATURE_MATRIX.md",
+    "thesis/datasets/README.md",
+    "thesis/standards/HARDWARE_PROFILE.md",
+    "thesis/standards/RESEARCH_STANDARDS.md",
+    "thesis/standards/TIMELINE_AND_FEASIBILITY.md",
+    "archive/README.md",
 ]
+
+# Adapters must point agents at AGENTS.md (single source of truth).
+ADAPTERS_MUST_REFERENCE_AGENTS = ["CLAUDE.md", "GEMINI.md", ".github/copilot-instructions.md"]
+
+# Antigravity truncates any rule file above this size.
+MAX_RULE_FILE_BYTES = 24_000
+
+# Files that must never be committed (raw data, weights, large binaries).
+FORBIDDEN_TRACKED_SUFFIXES = (".mp4", ".avi", ".mkv", ".mov", ".webm", ".npy", ".npz", ".pt", ".pth",
+                              ".ckpt", ".safetensors", ".h5", ".zip", ".tar", ".7z")
+MAX_TRACKED_FILE_BYTES = 50 * 1024 * 1024
 
 def compute_sha256(filepath: Path) -> str:
     hasher = hashlib.sha256()
@@ -168,8 +183,8 @@ def validate_instruction_architecture(workspace_root: Path) -> list[str]:
         errors.append("Root AGENTS.md does not exist.")
     else:
         content = agents_file.read_text(encoding="utf-8")
-        if "Computer Vision" not in content and "NLP" not in content:
-            errors.append("AGENTS.md does not mention priority research domains.")
+        if "Rare Event Retrieval" not in content:
+            errors.append("AGENTS.md does not state the active thesis topic (Rare Event Retrieval).")
 
     if not claude_file.exists():
         errors.append("Root CLAUDE.md does not exist.")
@@ -178,6 +193,37 @@ def validate_instruction_architecture(workspace_root: Path) -> list[str]:
         if "@AGENTS.md" not in content:
             errors.append("CLAUDE.md does not import @AGENTS.md using Claude Code import syntax.")
 
+    for adapter in ADAPTERS_MUST_REFERENCE_AGENTS:
+        p = workspace_root / adapter
+        if p.exists() and "AGENTS.md" not in p.read_text(encoding="utf-8"):
+            errors.append(f"{adapter} does not point agents to AGENTS.md.")
+
+    for rule_file in ("AGENTS.md", "GEMINI.md"):
+        p = workspace_root / rule_file
+        if p.exists() and p.stat().st_size > MAX_RULE_FILE_BYTES:
+            errors.append(f"{rule_file} is {p.stat().st_size} bytes; Antigravity truncates rule files above "
+                          f"{MAX_RULE_FILE_BYTES}. Move detail into skills.")
+
+    return errors
+
+def validate_tracked_files(workspace_root: Path) -> list[str]:
+    """Ensure git does not track raw data, weights or very large files."""
+    import subprocess
+    try:
+        out = subprocess.run(["git", "ls-files", "-z"], cwd=workspace_root, capture_output=True, timeout=60)
+    except (OSError, subprocess.TimeoutExpired):
+        return []  # git unavailable: skip rather than fail
+    if out.returncode != 0:
+        return []
+    errors = []
+    for rel in out.stdout.decode("utf-8", "replace").split("\0"):
+        if not rel:
+            continue
+        p = workspace_root / rel
+        if rel.lower().endswith(FORBIDDEN_TRACKED_SUFFIXES):
+            errors.append(f"Tracked file has a data/weights extension (should be git-ignored): {rel}")
+        elif p.is_file() and p.stat().st_size > MAX_TRACKED_FILE_BYTES:
+            errors.append(f"Tracked file larger than 50 MB (GitHub rejects >100 MB): {rel}")
     return errors
 
 def validate_relative_links(workspace_root: Path) -> list[str]:
@@ -230,7 +276,7 @@ def main():
 
     all_errors = []
 
-    print("\n[1/5] Validating Canonical Skills (.agents/skills/)...")
+    print("\n[1/6] Validating Canonical Skills (.agents/skills/)...")
     skill_errors = validate_skills(canonical_skills)
     if skill_errors:
         for e in skill_errors:
@@ -240,7 +286,7 @@ def main():
         count = len([p for p in canonical_skills.iterdir() if p.is_dir()])
         print(f"  [PASS] All {count} canonical skills have valid manifests and matching frontmatter.")
 
-    print("\n[2/5] Validating Skill Mirror Synchronization (.claude/skills/)...")
+    print("\n[2/6] Validating Skill Mirror Synchronization (.claude/skills/)...")
     sync_errors = validate_mirror_sync(canonical_skills, mirror_skills)
     if sync_errors:
         for e in sync_errors:
@@ -249,7 +295,7 @@ def main():
     else:
         print("  [PASS] All canonical skills are perfectly mirrored in .claude/skills/.")
 
-    print("\n[3/5] Validating Required Canonical Thesis Documents...")
+    print("\n[3/6] Validating Required Canonical Thesis Documents...")
     doc_errors = validate_canonical_documents(workspace_root)
     if doc_errors:
         for e in doc_errors:
@@ -258,16 +304,16 @@ def main():
     else:
         print(f"  [PASS] All {len(REQUIRED_CANONICAL_DOCUMENTS)} canonical documents exist and are populated.")
 
-    print("\n[4/5] Validating Cross-Platform Instruction Architecture...")
+    print("\n[4/6] Validating Cross-Platform Instruction Architecture...")
     inst_errors = validate_instruction_architecture(workspace_root)
     if inst_errors:
         for e in inst_errors:
             print(f"  [FAIL] {e}")
         all_errors.extend(inst_errors)
     else:
-        print("  [PASS] AGENTS.md and CLAUDE.md (@AGENTS.md import) properly configured.")
+        print("  [PASS] AGENTS.md, CLAUDE.md (@AGENTS.md import), GEMINI.md and Copilot adapters properly configured.")
 
-    print("\n[5/5] Validating Relative Markdown Links...")
+    print("\n[5/6] Validating Relative Markdown Links...")
     link_errors = validate_relative_links(workspace_root)
     if link_errors:
         for e in link_errors:
@@ -275,6 +321,15 @@ def main():
         all_errors.extend(link_errors)
     else:
         print("  [PASS] All relative links inside canonical documents resolve successfully.")
+
+    print("\n[6/6] Checking Git-Tracked Files For Data/Weights/Large Files...")
+    tracked_errors = validate_tracked_files(workspace_root)
+    if tracked_errors:
+        for e in tracked_errors:
+            print(f"  [FAIL] {e}")
+        all_errors.extend(tracked_errors)
+    else:
+        print("  [PASS] No raw data, weights or >50 MB files are tracked by git.")
 
     print("\n" + "=" * 70)
     if all_errors:

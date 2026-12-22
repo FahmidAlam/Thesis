@@ -1,0 +1,13 @@
+# Normalise text line endings so Windows/macOS/Linux teammates don't fight over CRLF/LF
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
+
+# Binary files: never diff or merge as text
+*.pdf binary
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.docx binary
+*.pptx binary
+*.xlsx binary
